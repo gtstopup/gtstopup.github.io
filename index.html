@@ -922,9 +922,7 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
   if(submitButton.disabled) return;
   submitButton.disabled=true;
   submitButton.textContent="অর্ডার জমা হচ্ছে...";
-  // Open a blank tab during the user click so mobile browsers are less likely to block WhatsApp later.
-  const waTab=window.open("about:blank","_blank");
-
+  // Do not open a blank tab. Navigate to WhatsApp after the order is saved.
   try {
     const {data,error}=await supabaseClient.rpc("place_gts_order",{
       p_customer_name:name,
@@ -944,9 +942,9 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
     }
 
     const order=Array.isArray(data) ? data[0] : data;
-    if(!order || !order.id || !order.order_number){
-      if(waTab) waTab.close();
-      alert("অর্ডার নম্বর পাওয়া যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।");
+    // The SQL RPC returns "order_id" (not "id") together with "order_number".
+    if(!order || !(order.order_id || order.id) || !order.order_number){
+      alert("অর্ডার নম্বর পাওয়া যায়নি। Database response পরীক্ষা করুন।");
       return;
     }
 
@@ -973,8 +971,7 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
 
     if(file) alert("WhatsApp chat-এ Payment Screenshot নিজে attach করে পাঠাবেন।");
     const waUrl="https://wa.me/8801305687208?text="+encodeURIComponent(message);
-    if(waTab) waTab.location.href=waUrl;
-    else window.location.href=waUrl;
+    window.location.assign(waUrl);
     this.reset();
     document.getElementById("package").value="";
     document.querySelectorAll(".product").forEach(p=>{p.classList.remove("selected");p.setAttribute("aria-pressed","false");});
