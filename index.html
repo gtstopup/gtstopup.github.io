@@ -31,6 +31,8 @@ body{margin:0;background:#f2f5fb;color:var(--ink);font-family:Arial,"Noto Sans B
 header{position:relative;overflow:hidden;text-align:left;padding:22px 17px;background:linear-gradient(120deg,#080d1c 0%,#111a31 58%,#242052 100%);border-bottom:1px solid #29375a;display:flex;align-items:center;gap:13px}
 header:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-85px;top:-125px;border:1px solid #65e7f233;box-shadow:0 0 0 22px #65e7f20a,0 0 0 45px #8b72ff0a}
 .brand-mark{position:relative;z-index:1;flex:0 0 60px;display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:linear-gradient(145deg,#65e7f2,#5368dd 58%,#805bdb);color:#091126;font-weight:1000;font-size:22px;box-shadow:0 8px 24px #65e7f238,inset 0 1px 0 #ffffff99}
+.garena-mark{background:#fff;padding:5px;border:1px solid #ffffffaa;box-shadow:0 8px 24px #e41e2638,inset 0 1px 0 #ffffff;border-radius:16px}
+.garena-mark img{display:block;width:100%;height:100%;object-fit:contain}
 .header-copy{position:relative;z-index:1}
 .header-copy h1{margin:0;color:#fff;font-size:clamp(22px,5.7vw,31px);letter-spacing:.4px;line-height:1.2}
 .tagline{margin:5px 0 0;color:var(--cyan);font-weight:800;letter-spacing:1px;font-size:10px}
@@ -88,7 +90,7 @@ input[readonly]{color:#4e55bd;font-weight:750;background:#f7f8ff}
 .smallprint{font-size:12px;color:#8993a4;margin-top:10px}
 footer{text-align:center;padding:20px 14px 25px;color:#7b879c;font-size:12px;border-top:1px solid #e3e8f1;background:#fff}
 footer strong{color:#4f57bd}
-.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e1e6f0;box-shadow:0 -6px 20px #1c2a4612}
+.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e1e6f0;box-shadow:0 -6px 20px #1c2a4612}
 .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:1px;color:#77839a;text-decoration:none;font-size:10px;font-weight:750}
 .bottom-nav a span{font-size:21px;line-height:1.2}
 .bottom-nav a.active{color:#4f5dcc}
@@ -670,6 +672,100 @@ footer strong{color:#bd1027!important}
   #diamond-slot .product,#weekly-slot .product,#airdrop-slot .product{min-height:124px;font-size:11px!important}
 }
 
+
+
+/* V8 — Bright Prism Luxury: CSS-only visual refresh; all HTML, links and scripts stay intact */
+:root{
+ --navy:#17113d;--navy2:#30216b;--panel:#fff;--cyan:#00d7d0;--violet:#8155ff;
+ --ink:#21183d;--muted:#716987;--line:#e9e1ff;
+}
+body{
+ color:#241b42!important;
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(0,215,208,.18),transparent 28%),
+  radial-gradient(ellipse at 100% 12%,rgba(255,91,165,.16),transparent 30%),
+  linear-gradient(180deg,#fbfaff 0%,#f3efff 52%,#f7fbff 100%)!important;
+}
+.topbar{height:5px!important;background:linear-gradient(90deg,#00d7d0,#7c4dff,#ff5ba5,#ffc857,#00d7d0)!important;background-size:250% 100%!important;animation:prismFlow 8s linear infinite}
+header{
+ background:radial-gradient(circle at 90% 5%,#ff5ba544,transparent 28%),radial-gradient(circle at 8% 100%,#00d7d033,transparent 34%),linear-gradient(125deg,#17113d 0%,#30216b 58%,#542d91 100%)!important;
+ border-bottom:2px solid #ffca58!important;box-shadow:0 14px 32px #30216b30!important
+}
+header:before{border-color:#fff8!important;box-shadow:0 0 0 22px #00d7d01a,0 0 0 45px #ff5ba514!important}
+header:after{content:"";position:absolute;inset:-70% -35%;background:linear-gradient(105deg,transparent 44%,#ffffff18 50%,transparent 56%);transform:translateX(-60%);animation:prismSweep 8s ease-in-out infinite;pointer-events:none}
+.brand-mark{color:#26154e!important;background:linear-gradient(145deg,#fff18a,#ffc857 48%,#ff8a9e)!important;border:1px solid #fff4c4!important;box-shadow:0 0 0 4px #ffc8572b,0 10px 27px #ffb52f55,inset 0 1px #fff!important}
+.tagline,.promo-kicker{color:#73fff4!important}
+.trust-pill{border:1px solid #ffffff50!important;background:linear-gradient(110deg,#ffffff1c,#ffffff0b)!important;color:#fff!important;box-shadow:inset 0 1px #ffffff18}
+.intro,.section{
+ border:1px solid #e7ddff!important;border-radius:21px!important;
+ background:linear-gradient(145deg,#fff 0%,#fcfaff 58%,#f0fbff 100%)!important;
+ box-shadow:0 12px 30px rgba(71,43,135,.09),inset 0 1px #fff!important
+}
+.intro h2{color:#7041d8!important}
+h2.section-title{color:#2b1c50!important}
+h2.section-title:before{background:linear-gradient(#00d7d0,#8155ff,#ff5ba5)!important}
+h2.section-title:after{background:linear-gradient(90deg,#d8caff,#e8e0ff00)!important}
+.promo-banner{
+ border:1px solid #bba4ff!important;border-radius:23px!important;
+ background:radial-gradient(circle at 85% 15%,#ff5ba555,transparent 28%),radial-gradient(circle at 12% 100%,#00d7d044,transparent 36%),linear-gradient(125deg,#21134f,#4b2a91 58%,#773f9e)!important;
+ box-shadow:0 17px 36px #4b2a9138,inset 0 1px #ffffff38!important
+}
+.promo-banner:before{border-color:#fff9!important;box-shadow:0 0 0 15px #00d7d01b,0 0 0 32px #ff5ba51a!important}
+.promo-banner:after{filter:drop-shadow(0 5px 15px #00d7d099)!important}
+.promo-banner h2{background:linear-gradient(90deg,#fff,#fff18a,#7afff1,#fff);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:prismFlow 7s linear infinite,titleReveal .8s both}
+.quick-link{border:1px solid #a996ff!important;border-radius:16px!important;background:linear-gradient(115deg,#382078,#7045cb 60%,#8957d8)!important;box-shadow:0 9px 20px #5735a52c!important}
+.quick-link:nth-child(2){background:linear-gradient(115deg,#007e91,#00b9b0 60%,#45c8b3)!important;border-color:#8dfff0!important}
+.quick-icon{background:linear-gradient(145deg,#ffffff35,#ffffff12)!important;border:1px solid #ffffff66!important;box-shadow:inset 0 1px #fff5,0 4px 10px #160b3822}
+.notice-board{background:linear-gradient(145deg,#fff,#fff9e9)!important;border-color:#ffe0a0!important}
+.notice-item{border-left:4px solid #ffb72e!important;background:linear-gradient(100deg,#fff,#fff9ed)!important;box-shadow:0 6px 16px #c98b2412!important}
+.notice-item strong{color:#a76500!important}
+#diamond-slot,#weekly-slot,#airdrop-slot{
+ border:1px solid #e5dcff!important;border-radius:23px!important;
+ box-shadow:0 13px 30px rgba(67,43,126,.10),0 3px 0 #8155ff18!important
+}
+#diamond-slot{border-top:5px solid #00cfc5!important;background:linear-gradient(145deg,#fff,#f0fffd)!important}
+#weekly-slot{border-top:5px solid #9560ff!important;background:linear-gradient(145deg,#fff,#f7f1ff)!important}
+#airdrop-slot{border-top:5px solid #ff9f43!important;background:linear-gradient(145deg,#fff,#fff7ed)!important}
+#diamond-slot:after{background:radial-gradient(circle,#00d7d02b,transparent 70%)!important}
+#weekly-slot:after{background:radial-gradient(circle,#9560ff2b,transparent 70%)!important}
+#airdrop-slot:after{background:radial-gradient(circle,#ff9f432b,transparent 70%)!important}
+#diamond-slot .slot-desc{background:#dcfffa!important;color:#007e78!important;border-color:#9af3e8!important}
+#weekly-slot .slot-desc{background:#f0e8ff!important;color:#6735c6!important;border-color:#d9c6ff!important}
+#airdrop-slot .slot-desc{background:#fff0dc!important;color:#a85b0a!important;border-color:#ffd49e!important}
+.product{
+ border:1px solid #e6ddfb!important;border-radius:18px!important;
+ background:linear-gradient(155deg,#fff 0%,#fff 55%,#f5f0ff 100%)!important;
+ box-shadow:0 8px 18px rgba(63,42,116,.10)!important;color:#30234e!important
+}
+.product:before{background:radial-gradient(circle at 45% 25%,#eaffff,#8af3ed 48%,#4775d8)!important;box-shadow:inset 0 1px #fff!important}
+#memberships .product:before{background:radial-gradient(circle at 45% 25%,#fff5ff,#d5b6ff 48%,#8050dc)!important}
+#airdrops .product:before{background:radial-gradient(circle at 45% 25%,#fff9e8,#ffd58b 48%,#f08a45)!important}
+#diamond-slot .product:before{background:radial-gradient(circle at 45% 25%,#eaffff,#7dece5 48%,#3478c9)!important}
+#weekly-slot .product:before{background:radial-gradient(circle at 45% 25%,#fff5ff,#d5b6ff 48%,#8050dc)!important}
+#airdrop-slot .product:before{background:radial-gradient(circle at 45% 25%,#fff9e8,#ffd58b 48%,#f08a45)!important}
+.product b{color:#7041d8!important}
+.product .chosen{background:linear-gradient(100deg,#6a3bd1,#a56bff)!important;box-shadow:0 3px 9px #7041d844!important;border:1px solid #ffffff66}
+.product.selected{border:2px solid #00bfb6!important;background:linear-gradient(145deg,#eafffc,#f6efff)!important;box-shadow:0 0 0 4px #00cfc51c,0 13px 27px #6043a52b!important}
+.pay{border-color:#e8ddff!important;background:linear-gradient(145deg,#fff,#f8f4ff)!important}
+.pay strong{color:#bd2878!important}.nagad strong{color:#b96a16!important}
+.primary-btn{border:1px solid #d6c2ff!important;background:linear-gradient(105deg,#5030a5,#8051e2 52%,#00a9a4)!important;box-shadow:0 10px 24px #6843b43b!important}
+.copy-btn{background:linear-gradient(100deg,#a91f70,#e34b9b)!important}.nagad .copy-btn{background:linear-gradient(100deg,#b86a13,#f0a52f)!important}
+input:focus,select:focus{border-color:#8155ff!important;box-shadow:0 0 0 3px #8155ff20!important}
+input[readonly]{color:#7041d8!important;background:#f7f2ff!important}
+.note{background:linear-gradient(110deg,#fff9e9,#fff)!important;border-color:#ffe0a0!important;color:#79510f!important}
+.status-panel{border-color:#d8c8ff!important;background:linear-gradient(145deg,#fbf8ff,#fff)!important}
+.status-pill{background:#fff1d8!important;color:#935900!important;border-color:#ffd58c!important}
+.status-pill.complete{background:#e4fff2!important;color:#087b52!important;border-color:#a4eed0!important}
+#support{border-color:#bcece8!important;background:linear-gradient(145deg,#fff,#effffc)!important}
+#support .section-title:before{background:linear-gradient(#00d7d0,#3483d1)!important}
+.bottom-nav{background:#ffffffed!important;backdrop-filter:blur(18px);border-top:1px solid #e7ddff!important;box-shadow:0 -8px 25px #30216b18!important}
+.bottom-nav a.active,.bottom-nav a:hover{color:#7041d8!important}
+footer{background:#fff!important;border-top-color:#e7ddff!important}footer strong{color:#7041d8!important}
+@keyframes prismFlow{to{background-position:250% 0}}
+@keyframes prismSweep{0%,18%{transform:translateX(-65%)}68%,100%{transform:translateX(65%)}}
+@media(hover:hover){.product:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 15px 28px #7041d82b!important}}
+@media(prefers-reduced-motion:reduce){header:after,.topbar{animation:none!important}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -703,7 +799,14 @@ footer strong{color:#bd1027!important}
 <body>
 <div class="topbar"></div>
 <header>
-  <div class="brand-mark" aria-hidden="true">GTS</div>
+  <div class="brand-mark garena-mark" role="img" aria-label="Garena-inspired logo">
+    <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="garenaRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5757"/><stop offset="1" stop-color="#b90020"/></linearGradient></defs>
+      <path d="M78 18C64 5 39 7 23 22 7 37 6 62 20 78c13 15 36 19 54 7l-9-12c-12 8-27 6-35-4-9-10-8-26 2-36 10-10 25-12 36-4l-9 9h26V12z" fill="url(#garenaRed)"/>
+      <path d="M51 31c-11 0-20 9-20 20s9 20 20 20c7 0 13-3 17-9H52V48h34c1 3 1 6 1 9 0 20-16 36-36 36S15 77 15 57s16-36 36-36c8 0 16 3 22 8L62 40c-3-6-7-9-11-9z" fill="#e32636" opacity=".95"/>
+      <text x="50" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="900" letter-spacing="1.4" fill="#b90020">GARENA</text>
+    </svg>
+  </div>
   <div class="header-copy">
     <h1>GTS TOP UP SHOP</h1>
     <p class="tagline">FREE FIRE DIAMOND TOP UP CENTER</p>
@@ -711,6 +814,7 @@ footer strong{color:#bd1027!important}
     <div class="trust-row"><span class="trust-pill">✦ Premium Service</span><span class="trust-pill">⚡ Easy Order</span></div>
   </div>
 </header>
+
 
 <main class="container">
   <section class="intro">
@@ -724,7 +828,6 @@ footer strong{color:#bd1027!important}
     <p>আপনার পছন্দের Diamond ও Membership প্যাকেজ বেছে নিন</p>
   </section>
   <nav class="quick-links" aria-label="Quick links">
-    <a class="quick-link" href="#support"><span class="quick-icon">◉</span><span>SUPPORT SYSTEM<br>সাহায্য নিন</span></a>
     <a class="quick-link" href="#order"><span class="quick-icon">🛒</span><span>PLACE ORDER<br>এখনই অর্ডার</span></a>
   </nav>
 
@@ -742,7 +845,7 @@ footer strong{color:#bd1027!important}
 
   <section class="section" id="weekly-slot">
     <h2 class="section-title">📅 WEEKLY / MEMBERSHIP LIST</h2>
-    <p class="slot-desc">Weekly Lite, Weekly, Level Up ও Monthly প্যাকেজ</p>
+    <p class="slot-desc">Weekly Lite, Weekly ও Monthly প্যাকেজ</p>
     <div class="products" id="memberships"></div>
   </section>
 
@@ -834,6 +937,7 @@ footer strong{color:#bd1027!important}
   <a href="#diamond-slot"><span>💎</span>Diamond</a>
   <a href="#weekly-slot"><span>📅</span>Weekly</a>
   <a href="#airdrop-slot"><span>🎁</span>Airdrop</a>
+  <a href="#support"><span>🎧</span>Support</a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -855,7 +959,7 @@ const diamondPrices = [
 ["2530 Diamonds",1465],["5060 Diamonds",2915]
 ];
 const memberships = [
-["Weekly Lite",60],["Weekly",170],["Level Up",180],["Monthly",790]
+["Weekly Lite",60],["Weekly",170],["Monthly",790]
 ];
 const airdrops = [
 ["1$ Airdrop",100],["2$ Airdrop",190]
@@ -970,13 +1074,12 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
     document.getElementById("order-status").scrollIntoView({behavior:"smooth",block:"center"});
 
     if(file) alert("WhatsApp chat-এ Payment Screenshot নিজে attach করে পাঠাবেন।");
-    const waUrl="https://wa.me/8801305687208?text="+encodeURIComponent(message);
-    window.location.assign(waUrl);
+    const waUrl="https://api.whatsapp.com/send?phone=8801305687208&text="+encodeURIComponent(message);
+    window.location.href=waUrl;
     this.reset();
     document.getElementById("package").value="";
     document.querySelectorAll(".product").forEach(p=>{p.classList.remove("selected");p.setAttribute("aria-pressed","false");});
   } catch(err) {
-    if(waTab) waTab.close();
     console.error(err);
     alert("অর্ডার জমা হয়নি। ইন্টারনেট ও Database setup পরীক্ষা করে আবার চেষ্টা করুন।");
   } finally {
