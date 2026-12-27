@@ -4,21 +4,180 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GTS TOP UP SHOP | Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d1018;color:#f5f5f5;font-family:Arial,sans-serif;padding:18px}.wrap{max-width:1100px;margin:auto}.card{background:#171d29;border:1px solid #394253;border-radius:14px;padding:18px;margin:14px 0}h1,h2{color:#ffd66b}label{display:block;margin:12px 0 6px}input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #596477;background:#0d1320;color:white}button{padding:12px 16px;border:0;border-radius:9px;background:#d6a83c;color:#17120a;font-weight:bold;margin:10px 6px 0 0}button.secondary{background:#344155;color:white}button.danger{background:#8e3540;color:white}.muted{color:#bac3d2}.hidden{display:none}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{padding:11px;border-bottom:1px solid #394253;text-align:left;font-size:14px}th{color:#ffd66b}.pill{padding:5px 9px;border-radius:20px;background:#493d20}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#message{white-space:pre-wrap;color:#ffd66b}
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--line:#293b56;--gold:#f6c85f;--text:#edf4ff;--muted:#9eafc8;--green:#35c98b;--orange:#ffb454;--red:#ff7185;--blue:#75b7ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#172744 0,#0b1220 48%,#070b13 100%);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;padding:16px}
+.wrap{max-width:1450px;margin:auto}
+h1{margin:8px 0;color:#fff;font-size:clamp(23px,4vw,34px);letter-spacing:.2px}
+h2{margin:0 0 8px;color:var(--gold)}
+p{line-height:1.55}
+.muted{color:var(--muted)}
+.card{background:linear-gradient(145deg,rgba(23,36,58,.97),rgba(13,23,39,.97));border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 14px 38px rgba(0,0,0,.22)}
+.brandline{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.brandicon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#ffe7a0,#c58a22);color:#211707;font-size:25px;box-shadow:0 8px 22px #dcae3a33}
+.brandline p{margin:4px 0 0}
+label{display:block;margin:12px 0 6px;color:#d9e5f6;font-weight:700}
+input,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #405573;background:#091323;color:white;outline:none}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6c85f20}
+button{cursor:pointer;padding:11px 15px;border:1px solid transparent;border-radius:11px;background:linear-gradient(135deg,#ffe08b,#d59b32);color:#241a08;font-weight:800;transition:.18s transform,.18s filter}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+button.secondary{background:#22344f;border-color:#3c5475;color:#eaf2ff}
+button.active{background:linear-gradient(135deg,#ffe08b,#d59b32);color:#241a08;border-color:#ffe6a2}
+button.danger{background:#512638;border-color:#854257;color:#ffeaf0}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.actions,.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.actions button,.filters button{margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{background:linear-gradient(145deg,#1b2c46,#111d31);border:1px solid #344a69;border-radius:15px;padding:15px;min-width:0}
+.stat .label{color:var(--muted);font-size:13px}
+.stat .num{font-size:27px;font-weight:900;margin-top:7px;color:#fff;overflow-wrap:anywhere}
+.stat.pending .num{color:var(--orange)}.stat.done .num{color:var(--green)}.stat.cancel .num{color:var(--red)}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1.7fr) minmax(160px,.8fr) auto;gap:10px;margin:15px 0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}
+table{border-collapse:collapse;width:100%;min-width:1120px;background:#0c1728}
+th,td{padding:12px 11px;border-bottom:1px solid #263750;text-align:left;font-size:13px;vertical-align:middle}
+th{position:sticky;top:0;background:#1a2a42;color:var(--gold);white-space:nowrap;z-index:1}
+tbody tr:hover{background:#15253b}
+tbody tr:last-child td{border-bottom:0}
+td strong{color:#fff}
+.orderid{font-weight:900;color:var(--gold);white-space:nowrap}
+.status{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800;white-space:nowrap}
+.status.Pending{background:#49371c;color:#ffd18a}.status.Completed{background:#123d32;color:#80edbd}.status.Cancelled{background:#482331;color:#ff9eae}
+.status-select{min-width:125px;padding:8px}
+.savebtn{padding:8px 11px}
+.copybtn{padding:6px 8px;margin-left:5px;background:#263b58;color:#dceaff;border-color:#405a7c;font-size:11px}
+.empty{text-align:center;padding:35px!important;color:var(--muted)}
+#message,#dashMessage{white-space:pre-wrap;color:var(--gold)}
+#periodInfo{padding:10px 12px;background:#0d1a2d;border:1px solid #263b58;border-radius:11px}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:760px){body{padding:10px}.card{padding:14px;border-radius:15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr}.top{align-items:flex-start}.stat .num{font-size:23px}}
+@media(max-width:380px){.stats{gap:8px}.stat{padding:11px}.stat .num{font-size:20px}}
 </style>
-</head><body><div class="wrap"><h1>💎 GTS TOP UP SHOP — Admin</h1>
-<section class="card" id="loginBox"><h2>Admin Login</h2><p class="muted">শুধু অনুমোদিত Admin ইমেইল দিয়ে প্রবেশ করুন।</p><label>Email</label><input id="email" type="email" value="sabbirahmed7714@gmail.com" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Login</button><p id="message"></p></section>
-<section class="card hidden" id="dashboard"><div class="top"><div><h2>অর্ডার Dashboard</h2><p class="muted">সব অর্ডার ও পেমেন্ট যাচাই করুন।</p></div><div><button class="secondary" id="refreshBtn">Refresh</button><button class="danger" id="logoutBtn">Logout</button></div></div><p id="count" class="muted"></p><div class="tablewrap"><table><thead><tr><th>Order</th><th>সময়</th><th>কাস্টমার</th><th>UID</th><th>প্যাকেজ</th><th>টাকা</th><th>পেমেন্ট</th><th>Trx ID</th><th>Status</th><th>Save</th></tr></thead><tbody id="ordersBody"></tbody></table></div><p id="dashMessage"></p></section>
+</head><body><div class="wrap"><div class="brandline"><div class="brandicon">💎</div><div><h1>GTS TOP UP SHOP</h1><p class="muted">Premium Admin Control Center</p></div></div>
+<section class="card" id="loginBox"><h2>🔐 Admin Login</h2><p class="muted">শুধু অনুমোদিত Admin ইমেইল দিয়ে প্রবেশ করুন।</p><label>Email</label><input id="email" type="email" value="sabbirahmed7714@gmail.com" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Login</button><p id="message"></p></section>
+<section class="card hidden" id="dashboard">
+<div class="top">
+ <div><h2>📊 অর্ডার Dashboard</h2><p class="muted">অর্ডার খুঁজুন, পেমেন্ট যাচাই করুন এবং এক জায়গা থেকে Status আপডেট করুন।</p></div>
+ <div class="actions"><button class="secondary" id="refreshBtn">↻ Refresh</button><button class="danger" id="logoutBtn">Logout</button></div>
+</div>
+<div class="stats">
+ <div class="stat"><div class="label">মোট অর্ডার</div><div class="num" id="totalStat">—</div></div>
+ <div class="stat pending"><div class="label">Pending</div><div class="num" id="pendingStat">—</div></div>
+ <div class="stat done"><div class="label">Completed</div><div class="num" id="completedStat">—</div></div>
+ <div class="stat cancel"><div class="label">Cancelled</div><div class="num" id="cancelledStat">—</div></div>
+</div>
+<div class="filters">
+ <button class="secondary active" id="currentBtn">📅 চলতি ৭ দিন</button>
+ <button class="secondary" id="archiveBtn">🗄️ Archive</button>
+ <button class="secondary" id="allBtn">📦 সব অর্ডার</button>
+</div>
+<p id="periodInfo" class="muted">সপ্তাহের হিসাব: বাংলাদেশ সময় অনুযায়ী। পুরোনো অর্ডার মুছে ফেলা হয় না।</p>
+<div class="toolbar">
+ <input id="searchOrder" type="search" placeholder="🔎 Order No / নাম / UID / Transaction ID দিয়ে খুঁজুন">
+ <select id="statusFilter"><option value="all">সব Status</option><option value="Pending">Pending</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option></select>
+ <button class="secondary" id="clearSearch">Clear Search</button>
+</div>
+<p id="count" class="muted"></p>
+<div class="tablewrap"><table><thead><tr><th>Order Number</th><th>সময়</th><th>কাস্টমার</th><th>UID</th><th>প্যাকেজ</th><th>টাকা</th><th>পেমেন্ট</th><th>Transaction ID</th><th>Status</th><th>Save</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+<p id="dashMessage"></p><p class="small">টিপস: Transaction ID বা Player UID কপি করে যাচাই করুন। Status পরিবর্তনের পর Save চাপুন।</p>
+</section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const sb=window.supabase.createClient('https://qqcubmglbrawoeynmiuo.supabase.co','sb_publishable_5SMfjRv1uIk-TzBEj3t1FQ_fONmnBuA');
 const ADMIN='sabbirahmed7714@gmail.com';
 const $=id=>document.getElementById(id);
+let orderView="current";
+let cachedOrders=[];
 function msg(t){$('message').textContent=t;}
 async function showSession(){const {data}=await sb.auth.getSession();const user=data.session?.user;if(user&&user.email?.toLowerCase()===ADMIN){$('loginBox').classList.add('hidden');$('dashboard').classList.remove('hidden');loadOrders();}else{$('dashboard').classList.add('hidden');$('loginBox').classList.remove('hidden');if(user){await sb.auth.signOut();msg('এই ইমেইল Admin হিসেবে অনুমোদিত নয়।');}}}
 $('loginBtn').onclick=async()=>{msg('লগইন হচ্ছে...');const email=$('email').value.trim().toLowerCase();if(email!==ADMIN){msg('এই ইমেইল অনুমোদিত নয়।');return;}const {error}=await sb.auth.signInWithPassword({email,password:$('password').value});if(error){msg('লগইন হয়নি: '+error.message);return;}msg('');await showSession();};
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();$('password').value='';await showSession();};
 $('refreshBtn').onclick=loadOrders;
-async function loadOrders(){$('dashMessage').textContent='লোড হচ্ছে...';const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(300);if(error){$('dashMessage').textContent='অর্ডার লোড হয়নি: '+error.message;return;}$('count').textContent='মোট দেখানো অর্ডার: '+data.length;$('ordersBody').replaceChildren();for(const o of data){const tr=document.createElement('tr');const vals=[o.id,new Date(o.created_at).toLocaleString('bn-BD'),o.customer_name,o.player_uid,o.package_name,'৳ '+o.amount,o.payment_method,o.transaction_id];for(const v of vals){const td=document.createElement('td');td.textContent=v??'';tr.appendChild(td);}const statusTd=document.createElement('td');const select=document.createElement('select');['Pending','Completed','Cancelled'].forEach(s=>{const op=document.createElement('option');op.value=s;op.textContent=s;select.appendChild(op);});select.value=o.status;statusTd.appendChild(select);tr.appendChild(statusTd);const saveTd=document.createElement('td');const btn=document.createElement('button');btn.textContent='Save';btn.onclick=async()=>{btn.disabled=true;const {error}=await sb.from('orders').update({status:select.value}).eq('id',o.id);btn.disabled=false;if(error){$('dashMessage').textContent='Update failed: '+error.message;}else{$('dashMessage').textContent='Order #'+o.id+' আপডেট হয়েছে।';}};saveTd.appendChild(btn);tr.appendChild(saveTd);$('ordersBody').appendChild(tr);}$('dashMessage').textContent='';}
+$('currentBtn').onclick=()=>setView('current');
+$('archiveBtn').onclick=()=>setView('archive');
+$('allBtn').onclick=()=>setView('all');
+$('searchOrder').addEventListener('input',renderOrders);
+$('statusFilter').addEventListener('change',renderOrders);
+$('clearSearch').onclick=()=>{$('searchOrder').value='';$('statusFilter').value='all';renderOrders();};
+function setView(view){
+ orderView=view;
+ ['current','archive','all'].forEach(v=>$(v+'Btn').classList.toggle('active',v===view));
+ renderOrders();
+}
+function bangladeshWeekStart(){
+  const now=new Date();
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const p={};parts.forEach(x=>p[x.type]=x.value);
+  const localMidnight=new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day))-6*60*60*1000); // Dhaka is UTC+6
+  const weekday=localMidnight.getUTCDay(); // Sunday=0
+  const daysSinceMonday=(weekday+6)%7;
+  localMidnight.setUTCDate(localMidnight.getUTCDate()-daysSinceMonday);
+  return localMidnight.toISOString();
+}
+async function loadOrders(){
+ $('dashMessage').textContent='অর্ডার লোড হচ্ছে...';
+ $('refreshBtn').disabled=true;
+ const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(1000);
+ $('refreshBtn').disabled=false;
+ if(error){$('dashMessage').textContent='অর্ডার লোড হয়নি: '+error.message;return;}
+ cachedOrders=data||[];
+ renderOrders();
+ $('dashMessage').textContent='';
+}
+function renderOrders(){
+ const weekStart=bangladeshWeekStart();
+ const current=cachedOrders.filter(o=>o.created_at>=weekStart);
+ const archived=cachedOrders.filter(o=>o.created_at<weekStart);
+ const base=orderView==='current'?current:(orderView==='archive'?archived:cachedOrders);
+ const q=$('searchOrder').value.trim().toLowerCase();
+ const status=$('statusFilter').value;
+ const shown=base.filter(o=>{
+   const hay=[o.order_number,o.customer_name,o.player_uid,o.transaction_id,o.package_name,o.payment_method,o.id].join(' ').toLowerCase();
+   return (!q||hay.includes(q))&&(status==='all'||(o.status||'Pending')===status);
+ });
+ const countStatus=s=>base.filter(o=>(o.status||'Pending')===s).length;
+ $('totalStat').textContent=cachedOrders.length;
+ $('pendingStat').textContent=cachedOrders.filter(o=>(o.status||'Pending')==='Pending').length;
+ $('completedStat').textContent=cachedOrders.filter(o=>o.status==='Completed').length;
+ $('cancelledStat').textContent=cachedOrders.filter(o=>o.status==='Cancelled').length;
+ $('periodInfo').textContent='বাংলাদেশ সময় অনুযায়ী চলতি ৭ দিনের শুরু: '+new Date(weekStart).toLocaleString('bn-BD',{timeZone:'Asia/Dhaka'})+' | Archive-এ '+archived.length+'টি পুরোনো অর্ডার আছে।';
+ $('count').textContent='দেখানো হচ্ছে '+shown.length+'টি / '+base.length+'টি অর্ডার';
+ const body=$('ordersBody');body.replaceChildren();
+ if(!shown.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=10;td.className='empty';td.textContent=q||status!=='all'?'আপনার খোঁজ অনুযায়ী কোনো অর্ডার পাওয়া যায়নি।':'এই তালিকায় এখনো কোনো অর্ডার নেই।';tr.appendChild(td);body.appendChild(tr);return;}
+ for(const o of shown){
+   const tr=document.createElement('tr');
+   const add=(value,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=value??'—';tr.appendChild(td);return td;};
+   add(o.order_number||'পুরোনো অর্ডার','orderid');
+   add(new Date(o.created_at).toLocaleString('bn-BD',{timeZone:'Asia/Dhaka'}));
+   add(o.customer_name);
+   const uidTd=add(o.player_uid);if(o.player_uid)uidTd.appendChild(copyButton(o.player_uid));
+   add(o.package_name);
+   add('৳ '+o.amount);
+   add(o.payment_method);
+   const trxTd=add(o.transaction_id);if(o.transaction_id)trxTd.appendChild(copyButton(o.transaction_id));
+   const statusTd=document.createElement('td');
+   const currentStatus=o.status||'Pending';
+   const pill=document.createElement('span');pill.className='status '+currentStatus; pill.textContent=currentStatus;statusTd.appendChild(pill);
+   const select=document.createElement('select');select.className='status-select';
+   ['Pending','Completed','Cancelled'].forEach(s=>{const op=document.createElement('option');op.value=s;op.textContent=s;select.appendChild(op);});
+   select.value=currentStatus;select.style.marginTop='7px';statusTd.appendChild(select);tr.appendChild(statusTd);
+   const saveTd=document.createElement('td');const btn=document.createElement('button');btn.className='savebtn';btn.textContent='Save';
+   btn.onclick=async()=>{
+     btn.disabled=true;btn.textContent='Saving...';
+     const {error}=await sb.from('orders').update({status:select.value}).eq('id',o.id);
+     btn.disabled=false;btn.textContent='Save';
+     if(error){$('dashMessage').textContent='Status update হয়নি: '+error.message;}
+     else{o.status=select.value;pill.className='status '+select.value;pill.textContent=select.value;$('dashMessage').textContent=(o.order_number||'Order #'+o.id)+' — Status আপডেট হয়েছে।';renderOrders();}
+   };
+   saveTd.appendChild(btn);tr.appendChild(saveTd);body.appendChild(tr);
+ }
+}
+function copyButton(value){
+ const b=document.createElement('button');b.className='copybtn';b.type='button';b.textContent='Copy';
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(String(value));b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200);}catch(e){$('dashMessage').textContent='Copy করা যায়নি; হাতে সিলেক্ট করে কপি করুন।';}};
+ return b;
+}
 sb.auth.onAuthStateChange(()=>{setTimeout(showSession,0);});showSession();
 </script></body></html>
